@@ -834,10 +834,11 @@ html.a11y-contraste .navs button{background:#000;border-color:#fff}
   var bc=null; function avisa(){try{bc&&bc.postMessage({t:'slide',i:atual,id:slides[atual].id});}catch(_){}}
   try{bc=new BroadcastChannel('maiagcd-apresentador');bc.onmessage=function(e){var d=e.data||{};if(d.t==='ir'&&typeof d.i==='number')ir(d.i);else if(d.t==='ping')avisa();};}catch(_){}
   function ir(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-semmov')?'auto':'smooth'});}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){atual=slides.indexOf(e.target);el.textContent=String(atual+1).padStart(2,'0');avisa();}});},{threshold:.55});
-    slides.forEach(function(s){io.observe(s);});
-  }
+  // slide atual = o último cujo topo já passou de 40% da tela (funciona mesmo com slide mais alto que a tela: celular, janela estreita)
+  var pend=false; function detecta(){pend=false;var m=innerHeight*.4,k=0;for(var j=0;j<slides.length;j++){if(slides[j].getBoundingClientRect().top<=m)k=j;}
+    if(k!==atual||!detecta.ok){detecta.ok=true;atual=k;el.textContent=String(atual+1).padStart(2,'0');avisa();}}
+  window.addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(detecta);}},{passive:true});
+  window.addEventListener('resize',detecta); detecta();
   document.getElementById('prox').addEventListener('click',function(){ir(atual+1);});
   document.getElementById('ant').addEventListener('click',function(){ir(atual-1);});
   document.addEventListener('keydown',function(e){
