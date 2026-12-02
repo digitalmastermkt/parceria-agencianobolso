@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Modo apresentador</title>
+<style>
+:root{--fundo:#0E0E11;--cartao:#1C1C22;--linha:#3A3A44;--texto:#F4F1EC;--suave:#C9C6CF;--coral:#F0603A;--ouro:#F2B544;--ind:#2DD4BF;--ok:#4ADE80;--fs:1.12rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;font-size:var(--fs);line-height:1.6}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.entrar{max-width:420px;margin:12vh auto;padding:28px;background:var(--cartao);border:1px solid var(--linha);border-radius:18px}
+.entrar h1{font-size:1.5rem;margin:0 0 6px}
+.entrar p{color:var(--suave);margin:0 0 16px}
+.entrar label{display:block;font-weight:700;margin:12px 0 6px}
+.entrar input[type=password]{width:100%;min-height:48px;border-radius:12px;border:1.5px solid #8A8794;background:#0E0E11;color:var(--texto);padding:8px 12px}
+.entrar .lembrar{display:flex;gap:10px;align-items:center;font-weight:500}
+.entrar .lembrar input{width:20px;height:20px}
+.btn{min-height:44px;border-radius:12px;border:1.5px solid var(--linha);background:#26262E;color:var(--texto);padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#0E0E11}
+.erro{color:#FFB4A0;font-weight:700;min-height:1.6em;margin:10px 0 0}
+header{position:sticky;top:0;z-index:5;background:#15151A;border-bottom:1px solid var(--linha);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.qual{font-weight:800;font-size:1.05rem}
+.qual small{display:block;font-weight:600;color:var(--suave);font-size:.85rem}
+.relogio{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tempo{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.5rem}
+.ritmo{font-weight:700;font-size:.92rem;padding:4px 10px;border-radius:999px;border:1.5px solid currentColor}
+.ritmo.ok{color:var(--ok)}.ritmo.atr{color:#FFB4A0}.ritmo.adi{color:var(--ind)}
+.ferr{display:flex;gap:8px;flex-wrap:wrap}
+.con{font-size:.88rem;color:var(--suave)}
+.con.on{color:var(--ok)}
+main:focus{outline:none}
+main{max-width:920px;margin:0 auto;padding:18px 16px 110px}
+h1.tit{font-size:1.6rem;line-height:1.2;margin:6px 0 4px}
+.meta{color:var(--suave);margin:0 0 12px}
+.obj{background:#22222A;border-left:4px solid var(--coral);border-radius:8px;padding:8px 14px;margin:0 0 14px}
+h2{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin:18px 0 6px}
+.fala p{margin:0 0 10px}
+.cx{border-radius:12px;padding:10px 14px;margin:12px 0}
+.cx.an{background:rgba(242,181,68,.12);border:1px solid rgba(242,181,68,.5)}
+.cx.pq{background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.5)}
+.cx h2{margin:0 0 4px}
+.cx.an h2{color:var(--ouro)}.cx.pq h2{color:var(--ind)}
+.cx ul{margin:4px 0;padding-left:22px}
+.sim{border:1px solid var(--linha);border-radius:12px;padding:10px 14px;margin:10px 0;background:#18181E}
+.sim h3{margin:0 0 6px;font-size:1.05rem}
+.sim p{margin:4px 0}
+.dig{font-family:ui-monospace,Consolas,monospace;font-size:.95em;color:#FFD9C9}
+.tr{font-style:italic;color:var(--suave)}
+.nota{border-left:4px solid var(--ouro);padding:6px 12px;background:#1E1B12;border-radius:6px}
+.antes{background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:10px 16px;margin:0 0 16px}
+.antes ul{margin:6px 0;padding-left:22px}
+nav.pe{position:fixed;left:0;right:0;bottom:0;background:#15151A;border-top:1px solid var(--linha);padding:10px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+nav.pe .btn{min-width:150px;min-height:52px;font-size:1.05rem}
+.prox{color:var(--suave);font-size:.9rem;text-align:center;flex:1}
+@media (max-width:560px){nav.pe .btn{min-width:0;flex:1}.prox{display:none}}
+</style>
+</head>
+<body>
+<div id="tela-senha" hidden>
+ <main>
+  <form class="entrar" id="form-senha">
+   <h1>Modo apresentador</h1>
+   <p>Roteiro da apresentação de parceria. Só para quem apresenta.</p>
+   <label for="senha">Senha</label>
+   <input type="password" id="senha" autocomplete="current-password" required>
+   <label class="lembrar"><input type="checkbox" id="lembrar" checked> Lembrar neste computador</label>
+   <p class="erro" id="erro" role="alert"></p>
+   <button class="btn pri" type="submit">Abrir o roteiro</button>
+  </form>
+ </main>
+</div>
+
+<div id="tela-roteiro" hidden>
+ <header>
+  <div class="qual" aria-live="polite"><span id="h-num">Slide 1 de 20</span><small id="h-con" class="con">Apresentação não conectada</small></div>
+  <div class="relogio">
+   <span class="sr" id="rot-tempo">Tempo decorrido</span>
+   <span class="tempo" id="tempo" aria-labelledby="rot-tempo">00:00</span>
+   <span class="ritmo ok" id="ritmo">no ritmo</span>
+   <button class="btn" type="button" id="b-tempo">Iniciar</button>
+   <button class="btn" type="button" id="b-zerar">Zerar</button>
+  </div>
+  <div class="ferr">
+   <button class="btn" type="button" id="b-menos" aria-label="Diminuir letra">A−</button>
+   <button class="btn" type="button" id="b-mais" aria-label="Aumentar letra">A+</button>
+   <button class="btn pri" type="button" id="b-abrir">Abrir a apresentação</button>
+  </div>
+ </header>
+ <main id="conteudo" tabindex="-1"></main>
+ <nav class="pe" aria-label="Trocar de slide">
+  <button class="btn" type="button" id="b-ant">← Anterior</button>
+  <span class="prox" id="prox"></span>
+  <button class="btn pri" type="button" id="b-prox">Próximo →</button>
+ </nav>
+</div>
+
+<script>
+(function(){
+  var DADOS={"titulo":"Roteiro da apresentação · Programa de Parceria MaIA (GCD)","duracao":"31 minutos de apresentação + 5 minutos de perguntas = 36 minutos","antes":["Abra a apresentação em uma janela e este roteiro em outra. No Meet, compartilhe SÓ a janela da apresentação (opção \"Uma janela\" ou \"Uma guia\"), nunca a tela inteira.","Deixe a calculadora (slide 16) já testada antes da reunião.","Tenha um copo de água e o cronômetro deste roteiro ligado no primeiro slide.","Postura: você não está vendendo nada. Está mostrando um caminho. Fale devagar, faça as perguntas e espere a resposta. O silêncio depois de uma pergunta trabalha a seu favor."],"slides":[{"id":"s1","titulo":"Capa · Boas-vindas, ponto A e ponto B, a onda da IA","min":3.5,"objetivo":"Criar conexão, fazer a pessoa enxergar onde está (A) e onde quer chegar (B), e mostrar que a IA é uma onda que já chegou.","fala":["Seja muito bem-vindo, seja muito bem-vinda. Obrigado por estar aqui. Nos próximos 35 minutos eu vou te mostrar um caminho. E, no final, a gente faz a sua conta juntos, ao vivo.","Você está aqui a convite do Emerson, Parceiro Divulgador MaIA pela GCD. Ele já está nessa caminhada e quis trazer você junto.","Antes de qualquer número, eu quero fazer um exercício rápido com você. Pensa em onde você está hoje: na sua renda, no seu tempo, no seu trabalho. Pode ser bom, pode ser apertado. Esse é o seu ponto A.","Agora pensa em onde você quer estar daqui a três meses. Quanto você quer estar ganhando? Como você quer estar vivendo? Esse é o seu ponto B. Guarda esses dois pontos, porque esta conversa inteira é sobre a ponte entre eles.","E essa ponte passa por uma coisa que está mudando o mundo agora: a inteligência artificial. A IA não está chegando. Ela já chegou, e chegou como um tsunami.","Por isso a frase que você vê na tela é tão simples: você convida, nós vendemos, você ganha. Guarda essa frase."],"analogia":"O tsunami e a prancha: quando uma onda gigante vem, existem três tipos de pessoa. A que fica na praia olhando e é engolida. A que corre. E a que pega uma prancha e surfa. A IA é a onda. Hoje eu vou te mostrar a prancha. Se quiser reforçar: é como a internet nos anos 90. Quem entrou cedo construiu negócio; quem disse \"isso é moda\" ficou para trás.","perguntas":["Quem aqui já usou alguma inteligência artificial nesta semana?","Você conhece algum empresário que ainda responde WhatsApp na mão às onze da noite?","Qual é o seu ponto B? Se puder, escreva o número num papel."],"tela":"Aponte para \"Você convida. Nós vendemos. Você ganha.\", para \"12 clientes a cada 3 meses\" e para o convite do Emerson no topo.","transicao":"Então deixa eu te mostrar a oportunidade que já está na sua frente, e que talvez você ainda não esteja vendo."},{"id":"s2","titulo":"A oportunidade","min":1.5,"objetivo":"Fazer a pessoa pensar em empresários reais que ela conhece e que têm a dor que a MaIA resolve.","fala":["Leia a pergunta da tela com calma e espere a resposta.","Todo empresário sabe que precisa de inteligência artificial, mas quase nenhum sabe por onde começar. Enquanto isso, ele perde cliente porque demorou para responder, porque não atendeu no fim de semana, porque esqueceu de retornar.","Você conhece esses empresários. Nós temos o produto rodando em empresas reais, todos os dias. E o melhor: você não precisa vender, não precisa ter estoque e não precisa ter equipe. Implantação, suporte e manutenção são por nossa conta."],"analogia":"A luz elétrica: no começo do século passado, energia elétrica era luxo. Hoje nenhuma empresa funciona sem. Com a IA vai ser igual. Quem leva a luz primeiro até o vizinho é lembrado por isso.","perguntas":["Pense em três empresários que você tem no seu WhatsApp agora. Pensou?","Algum deles já reclamou que não dá conta de responder todo mundo?"],"tela":"Os quatro cartões: produto que já vende, você não precisa vender, renda que se acumula, sem estoque e sem equipe.","transicao":"E aqui vem a parte que mais tira o peso das costas de quem está ouvindo: você não precisa vender nada."},{"id":"como","titulo":"Como funciona: você convida, nós vendemos","min":2.5,"objetivo":"Eliminar o medo de vender e mostrar que o papel do parceiro é só convidar para o evento.","fala":["Muita gente trava quando ouve a palavra parceria, porque acha que vai ter que virar vendedor. Não vai.","Funciona em quatro passos. Um: você convida empresários para o próximo evento da MaIA, com o seu link. Dois: no evento, nós mostramos a MaIA funcionando de verdade. Três: a nossa equipe fecha a venda, implanta e dá todo o suporte. Quatro: você recebe.","A nossa meta de referência é 12 clientes a cada três meses. Isso é um por semana. Todas as contas que eu vou te mostrar usam esse número, e o potencial é bem maior, porque depende de quantos empresários você convida."],"analogia":"O amigo do restaurante: você é o amigo que indica um restaurante bom. Você não cozinha, não serve a mesa, não lava a louça. Você só leva a pessoa até a porta. A diferença é que aqui você ganha toda vez que alguém senta para comer.","perguntas":["Um empresário por semana. Isso parece difícil ou parece possível para você?","Em quais grupos ou lugares você já conversa com empresários toda semana?"],"tela":"Os quatro passos e a faixa amarela da meta de referência.","transicao":"E o que esse empresário encontra quando chega no evento? Vamos ver."},{"id":"s3","titulo":"O que nós vendemos: os planos","min":1.5,"objetivo":"Mostrar os planos sem a pessoa precisar decorar nada, e ligar o tamanho do plano ao tamanho da comissão.","fala":["São quatro planos. O Start é a porta de entrada. O Pro traz mais agentes, para conteúdo e pós-venda. O Enterprise traz sete agentes especialistas e prospecção ativa. E o Magnata é o topo de linha, com catorze agentes e suporte dedicado.","Você não precisa decorar nada disso. No evento, nós ajudamos o empresário a escolher o plano certo para ele. O que importa para você é uma coisa só: quanto maior o plano, maior a sua comissão."],"analogia":"A concessionária: é como indicar um amigo para uma concessionária. Tem o carro de entrada e tem o top de linha. Quem ajuda o cliente a escolher é o vendedor da loja, não você.","perguntas":["Daqueles três empresários que você pensou, qual deles precisaria de um time inteiro de IA trabalhando por ele?"],"tela":"Os quatro cartões de planos com implantação e mensalidade.","transicao":"E você, por onde começa nessa história? Tem dois caminhos."},{"id":"s4","titulo":"Plano de carreira: dois caminhos","min":2,"objetivo":"Mostrar os dois caminhos (Indicador e Divulgador) e fazer a pessoa se localizar.","fala":["Existem dois caminhos. O Indicador é para quem ainda não tem a MaIA: entra de graça e ganha na implantação. O Divulgador é para quem já tem a MaIA Pro, Enterprise ou Magnata: além da implantação, ganha todo mês na mensalidade.","Olha a faixa de baixo: entra grátis, junta as comissões, um trimestre de convites paga a sua MaIA Pro e você vira Divulgador, com renda todo mês. Você escolhe por onde começa."],"analogia":"A faixa da arte marcial: ninguém começa na faixa preta, mas ninguém é obrigado a ficar na branca. Cada faixa tem o seu requisito e a sua recompensa.","perguntas":["Por qual caminho você começa hoje?","Onde você quer estar no próximo trimestre? Esse é o seu ponto B dentro do programa."],"tela":"Os dois caminhos e a faixa com os passos.","transicao":"Vamos começar pelo primeiro caminho, que é gratuito."},{"id":"s5","titulo":"Nível 1 · Parceiro Indicador","min":1.5,"objetivo":"Mostrar que dá para ganhar sem ter a MaIA e sem investir nada.","fala":["O Indicador entra de graça. Pode ser consultor, contador, dono de agência, qualquer pessoa que conhece empresários.","Ele ganha 10% da implantação de cada empresário que ele convidou e que fechou. E ganha 5% da implantação dos clientes de quem ele trouxe como parceiro.","Ele recebe dois links: um para convidar empresários para o evento e outro para convidar novos parceiros. E tem mais um benefício: essas comissões podem pagar a própria MaIA dele."],"analogia":"O hotel: você não precisa ser dono de um hotel para indicar um hotel bom aos seus amigos. E aqui, cada amigo que se hospeda deixa uma parte para você.","perguntas":["Se você ganhasse R$ 470 a cada empresário que fechasse o Pro, quantos convidaria neste mês?"],"tela":"Os cartões de 10% e 5% e os dois links de convite.","transicao":"Deixa eu te mostrar como isso fica numa árvore, com nomes, para ficar bem concreto."},{"id":"arvore-indicador","titulo":"A árvore do Indicador","min":1,"objetivo":"Tornar o ganho visual: cada pessoa é dinheiro, e quem você traz também planta.","fala":["Você no topo. Ana, Bruno e Carla são empresários que você convidou e que fecharam. Cada um gerou a sua comissão de 10%.","O Marcos é um Indicador que você trouxe. Quando os convidados dele fecham, você ganha 5%.","E repara embaixo: você recebe até o segundo nível. Dali para baixo, cada parceiro ganha sobre quem ele trouxe, e a rede toda cresce junto."],"analogia":"A árvore frutífera: o que você planta hoje dá fruto. E quem você traz também planta, e parte desse fruto cai no seu cesto.","perguntas":["Quem você conhece que conhece muitos empresários? Esse é o seu Marcos."],"tela":"O total do exemplo e o quadro amarelo do 3º nível.","transicao":"E num trimestre inteiro, quanto isso dá? Vamos à conta."},{"id":"s6","titulo":"Simulação do Indicador · um trimestre","min":1.5,"objetivo":"Mostrar que um trimestre de convites paga a MaIA Pro.","fala":["Repara: aqui não é um ano. É um trimestre, três meses.","Doze empresários seus fecham: nove no Pro e três no Enterprise. E um parceiro que você trouxe faz a mesma coisa. Resultado: R$ 11.421 no trimestre.","Isso paga a implantação da sua MaIA Pro, que é R$ 5.000, e ainda sobram R$ 6.421. E com a MaIA Pro, você vira Divulgador."],"analogia":"A ferramenta que se paga: é como o motorista que compra o carro e paga as parcelas com as próprias corridas. Aqui, a ferramenta se paga com os empresários que você convida.","perguntas":["O que você faria com R$ 11 mil nos próximos três meses?","E se a sua MaIA saísse de graça, paga pelas suas indicações?"],"tela":"O total de R$ 11.421 e o cartão \"Mais um benefício\".","transicao":"Agora imagina se, além disso, entrasse dinheiro todo mês, sem você precisar convidar de novo os mesmos clientes."},{"id":"s7","titulo":"Nível 2 · Parceiro Divulgador","min":1.5,"objetivo":"Apresentar a renda recorrente e a ideia de que a comissão paga a estrutura.","fala":["O Divulgador é quem já usa a MaIA Pro, Enterprise ou Magnata. Ele fala com propriedade, porque usa no dia a dia.","Além dos 10% da implantação, ele ganha 15% de cada mensalidade dos clientes dele, todo mês, enquanto o cliente continuar. E 10% da mensalidade dos clientes da rede dele, inclusive dos Indicadores que ele trouxe.","E aqui tem um ponto importante: essa comissão não é só lucro. Primeiro ela paga a sua estrutura, que é o corpo, o cérebro e as skills da sua MaIA. Depois vira lucro."],"analogia":"O imóvel alugado: você compra um imóvel uma vez e ele te paga aluguel todo mês. Aqui, cada cliente é como um imóvel que paga 15% da mensalidade para você, enquanto ele for cliente.","perguntas":["Quanto custa hoje a sua estrutura todo mês?","E se ela se pagasse sozinha?"],"tela":"A tabela: 15% e 10% na mensalidade.","transicao":"Vamos ver de onde vem essa renda, de novo com nomes."},{"id":"arvore-divulgador","titulo":"A árvore do Divulgador","min":1,"objetivo":"Mostrar a recorrência vindo de clientes próprios, de Divulgadores e de Indicadores da rede.","fala":["Ana e Bruno são clientes seus, Enterprise: cada um rende na implantação e todo mês.","O Diego é um Divulgador que você trouxe, e os clientes dele rendem para você todo mês.","E a Iara é uma Indicadora que você trouxe. Ela ganha só na implantação. A recorrência dos clientes dela fica com você. Só esses seis clientes já pagam R$ 380 por mês da mensalidade da sua MaIA."],"analogia":"O time de futebol: cada jogador que você trouxe para o time marca gol, e o placar sobe para você também.","perguntas":["Quem você poderia trazer como Indicador, alguém que conhece empresários mas não quer ter a MaIA agora?"],"tela":"O total de R$ 4.512 nas implantações e + R$ 380,02 por mês.","transicao":"Agora vamos fazer a conta no ritmo da meta, trimestre a trimestre."},{"id":"s8","titulo":"Simulação do Divulgador · trimestres","min":2,"objetivo":"Mostrar que a estrutura se paga já no 1º trimestre e que a renda empilha.","fala":["Só com o Enterprise: doze clientes seus por trimestre e mais doze da sua rede.","São R$ 20.304 de implantações em cada trimestre. E já no fim do primeiro trimestre a renda mensal é de R$ 1.628: paga a sua MaIA, que é R$ 597, e sobra.","Mantendo o ritmo, no fim do quarto trimestre a renda mensal chega a R$ 6.514. Tirando a sua MaIA, sobram quase R$ 6 mil por mês, fora as implantações.","Corpo, cérebro e skills: a sua estrutura passa a se pagar sozinha."],"analogia":"A bola de neve: cada trimestre a bola rola e fica maior. O primeiro empurrão é o mais pesado. Depois ela anda quase sozinha.","perguntas":["Se a sua estrutura se pagasse já no primeiro trimestre, o que mudaria na sua cabeça?"],"tela":"As barras crescendo e o total de R$ 6.514,56 por mês.","transicao":"E como isso vira rotina? Vamos ver o ritmo, trimestre a trimestre."},{"id":"caminho","titulo":"Ritmo: trimestre após trimestre","min":1.5,"objetivo":"Transformar a meta em rotina semanal e mostrar a jornada de uma pessoa trimestre a trimestre.","fala":["Constância vence pressa. Toda semana, três coisas: convidar empresários para o próximo evento, acompanhar quem você convidou e apresentar o programa a um parceiro novo.","Olha a mesma pessoa ao longo do ano. No primeiro trimestre ela é Indicadora e a MaIA Pro dela está paga. No segundo, vira Divulgadora e a estrutura se paga. No terceiro, a renda mensal dobra. No quarto, com o mesmo ritmo, a renda mensal passa de R$ 4.800, e cada parceiro novo da rede soma mais.","E repara na pergunta embaixo de cada etapa. É a pergunta que você se faz toda semana."],"analogia":"A academia: ninguém fica forte num treino só. Fica forte quem vai toda semana. Uma conversa por dia é o seu treino.","perguntas":["Que dia da semana você vai separar para convidar? Em que horário?"],"tela":"Os quatro trimestres e as perguntas de cada um.","transicao":"Vamos colocar os dois caminhos lado a lado, para você se localizar."},{"id":"s12","titulo":"Lado a lado","min":1,"objetivo":"Recapitular rapidamente e fazer a pessoa escolher o próprio caminho.","fala":["Nos dois caminhos, o que você faz é convidar, e quem vende somos nós.","O Indicador é gratuito e ganha na implantação. O Divulgador ganha também todo mês, inclusive sobre os clientes dos Indicadores da rede dele."],"analogia":"O cardápio: está tudo na mesa, e você escolhe o prato do tamanho da sua fome.","perguntas":["Qual é o seu caminho hoje?","E no próximo trimestre? Lembra do seu ponto B."],"tela":"A linha \"Quem vende: nós\".","transicao":"Antes da conta, quero falar do que sustenta tudo isso."},{"id":"s13","titulo":"Princípios e valores","min":1.5,"objetivo":"Passar segurança: venda real, regras por escrito, dentro da lei.","fala":["Aqui ninguém ganha por cadastrar pessoas. Toda comissão nasce de um cliente real que pagou e usa a MaIA.","A indicação fica no seu nome, a liberação acontece depois da garantia do cliente, você recebe com nota fiscal do jeito que puder, acompanha tudo pelo celular e assina um contrato com cada regra explicada antes."],"analogia":"A fundação do prédio: o que segura um prédio de pé é a fundação, que ninguém vê. Os nossos princípios são a fundação deste programa.","perguntas":["Você entraria num negócio em que se ganha só por cadastrar gente? Nós também não."],"tela":"A lista de regras.","transicao":"E quem está do outro lado com você?"},{"id":"s14","titulo":"Quem está com você","min":1,"objetivo":"Gerar confiança nas pessoas por trás do programa.","fala":["O Salatiel cuida da tecnologia e do produto: é quem lidera a construção da MaIA. A Raquel cuida da marca e da experiência do cliente. E eu cuido da operação, da implantação ao suporte.","Você não caminha sozinho. Quando você convida, a gente apresenta, vende, implanta e cuida do cliente."],"analogia":"A cordada da montanha: quem sobe montanha alta não sobe sozinho. Sobe amarrado a um time.","perguntas":["Do que você precisa de nós para começar com segurança?"],"tela":"As fotos dos três sócios.","transicao":"Agora vamos fazer a sua conta, ao vivo."},{"id":"calculadora","titulo":"Simulador de ganhos · 3 simulações ao vivo","min":4.5,"objetivo":"Fazer a conta ao vivo, em três perfis, e terminar perguntando o número da pessoa.","fala":["Vou fazer três contas aqui na frente de vocês, com três perfis diferentes. Depois a gente faz a sua."],"simulacoes":[{"nome":"1. Ana, consultora, começando como Indicadora (1 minuto e meio)","entradas":["Seu nível: Indicador","Seus clientes: Pro 6, Enterprise 0, Magnata 0","Rede: 0 parceiros","Trimestres: 1"],"resultado":"R$ 2.820,00 no trimestre. Faltam R$ 2.180,00 para a MaIA Pro.","depois":["Agora mude: Rede 1 parceiro, 6 clientes de cada, plano Pro; Trimestres: 2"],"resultado2":"R$ 4.230,00 por trimestre, R$ 8.460,00 em 2 trimestres. Paga a MaIA Pro e sobram R$ 3.460,00.","fala":"Repara: a Ana começou devagar, metade da meta, só Pro. Em seis meses, trazendo uma pessoa, a MaIA dela está paga e ela vira Divulgadora."},{"nome":"2. Carlos, dono de agência, Divulgador Enterprise (1 minuto e meio)","entradas":["Seu nível: Divulgador","Seus clientes: Pro 0, Enterprise 12, Magnata 0","Rede: 1 parceiro, 12 clientes de cada, plano Enterprise","Trimestres: 2"],"resultado":"R$ 40.608,00 de implantações em 2 trimestres. Renda mensal de R$ 3.257,28; tirando a MaIA (R$ 597), sobram R$ 2.660,28 livres por mês.","fala":"O Carlos fez a meta: um cliente por semana e um parceiro na rede. Em seis meses, a estrutura dele está paga e ele tem mais de R$ 2.600 livres por mês, fora as implantações."},{"nome":"3. Paula, Divulgadora com rede (1 minuto e meio)","entradas":["Seu nível: Divulgador","Seus clientes: Pro 0, Enterprise 8, Magnata 4","Rede: 4 parceiros, 12 clientes de cada, plano Pro","Trimestres: 2"],"resultado":"R$ 59.408,00 de implantações em 2 trimestres. Renda mensal de R$ 7.166,16; tirando a MaIA (R$ 597), sobram R$ 6.569,16 livres por mês.","fala":"A Paula não vende mais do que o Carlos. A diferença é que ela construiu rede: quatro parceiros convidando, cada um no seu ritmo. É isso que muda o jogo."}],"analogia":"A régua: a calculadora é uma régua. Ela não promete nada; ela mostra o tamanho do caminho para o número que você escolher.","perguntas":["Agora me diz você: quantos empresários você convida neste trimestre?","Qual é o seu ponto B em reais? Vamos colocar aqui e ver o que precisa acontecer."],"tela":"Os campos da calculadora e a caixa colorida do resultado.","transicao":"Lembra do ponto A e do ponto B do começo? Vamos fechar com isso.","nota":"Sempre diga: é uma simulação, sem promessa de resultado. Não faça a conta de ninguém com números que a pessoa não disse."},{"id":"comecar","titulo":"Comece hoje · fechamento","min":2,"objetivo":"Voltar ao ponto A e ao ponto B e levar a pessoa a dar o primeiro passo agora.","fala":["No começo eu te pedi para pensar no seu ponto A, onde você está hoje, e no seu ponto B, onde você quer estar daqui a três meses. Tudo o que você viu hoje é a ponte entre os dois.","A onda da IA já está aqui. A pergunta não é se ela vai mudar o mercado. A pergunta é se você vai assistir da praia ou surfar.","Se você ainda não tem a MaIA, comece como Indicador, na rede do Emerson: é gratuito, e você recebe seu link esta semana. Se você já tem a MaIA, ative a sua renda como Divulgador.","Clique em \"Quero ser Indicador\", agende a apresentação da MaIA ou fale com o Emerson no WhatsApp. O primeiro passo é hoje."],"analogia":"A semente: a melhor época para plantar uma árvore foi há vinte anos. A segunda melhor é hoje.","perguntas":["Qual é o seu primeiro passo, hoje?","Quem é o primeiro empresário que você vai convidar para o próximo evento?"],"tela":"Os botões \"Quero ser Indicador\", \"Agendar apresentação da MaIA\" e \"Falar com o Emerson no WhatsApp\".","transicao":"Abra para perguntas (5 minutos). Termine agradecendo e combinando o próximo passo com quem levantou a mão."}]};
+  var dados=null, atual=0, conectado=false, bc=null, inicio=null, acumulado=0, timer=null, fs=1.12;
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  async function abrir(senha){
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(PACOTE.s),iterations:250000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(PACOTE.i)},key,b64(PACOTE.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  function mmss(ms){var s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+  function decorrido(){return acumulado+(inicio?Date.now()-inicio:0);}
+  function previstoAte(i){var t=0;for(var k=0;k<=i;k++)t+=dados.slides[k].min;return t;}
+  function previstoAntes(i){return previstoAte(i)-dados.slides[i].min;}
+  function tick(){
+    var d=decorrido();document.getElementById('tempo').textContent=mmss(d);
+    var min=d/60000, r=document.getElementById('ritmo');
+    if(!inicio&&!acumulado){r.className='ritmo ok';r.textContent='no ritmo';return;}
+    if(min>previstoAte(atual)+0.5){r.className='ritmo atr';r.textContent='atrasado '+Math.ceil(min-previstoAte(atual))+' min';}
+    else if(min<previstoAntes(atual)-1){r.className='ritmo adi';r.textContent='adiantado '+Math.floor(previstoAntes(atual)-min)+' min';}
+    else {r.className='ritmo ok';r.textContent='no ritmo';}
+  }
+  function render(){
+    var s=dados.slides[atual], n=dados.slides.length, h='';
+    document.getElementById('h-num').textContent='Slide '+(atual+1)+' de '+n;
+    if(atual===0) h+='<div class="antes"><h2>Antes de começar</h2><ul>'+dados.antes.map(function(a){return '<li>'+esc(a)+'</li>';}).join('')+'</ul></div>';
+    h+='<h1 class="tit">'+(atual+1)+'. '+esc(s.titulo)+'</h1>';
+    h+='<p class="meta">'+String(s.min).replace('.',',')+' min neste slide · termine até '+String(previstoAte(atual)).replace('.',',')+' min de apresentação</p>';
+    h+='<p class="obj"><b>Objetivo:</b> '+esc(s.objetivo)+'</p>';
+    h+='<h2>O que falar</h2><div class="fala">'+s.fala.map(function(f){return '<p>'+esc(f)+'</p>';}).join('')+'</div>';
+    (s.simulacoes||[]).forEach(function(x){
+      h+='<div class="sim"><h3>'+esc(x.nome)+'</h3><p><b>Digite:</b> <span class="dig">'+x.entradas.map(esc).join(' · ')+'</span></p><p><b>Resultado:</b> '+esc(x.resultado)+'</p>';
+      if(x.depois) h+='<p><b>Depois:</b> <span class="dig">'+x.depois.map(esc).join(' · ')+'</span></p><p><b>Resultado:</b> '+esc(x.resultado2)+'</p>';
+      h+='<p><b>Fala:</b> '+esc(x.fala)+'</p></div>';
+    });
+    h+='<div class="cx an"><h2>Analogia</h2><p>'+esc(s.analogia)+'</p></div>';
+    h+='<div class="cx pq"><h2>Perguntas para o público</h2><ul>'+s.perguntas.map(function(q){return '<li>'+esc(q)+'</li>';}).join('')+'</ul></div>';
+    h+='<p><b>Na tela:</b> '+esc(s.tela)+'</p><p class="tr"><b>Passagem:</b> '+esc(s.transicao)+'</p>';
+    if(s.nota) h+='<p class="nota">'+esc(s.nota)+'</p>';
+    document.getElementById('conteudo').innerHTML=h;
+    document.getElementById('prox').textContent=atual<n-1?'Próximo: '+dados.slides[atual+1].titulo:'Último slide';
+    document.getElementById('b-ant').disabled=atual===0; document.getElementById('b-prox').disabled=atual===n-1;
+    window.scrollTo(0,0); tick();
+  }
+  function ir(i){
+    i=Math.max(0,Math.min(dados.slides.length-1,i));
+    if(conectado&&bc){bc.postMessage({t:'ir',i:i});} else {atual=i;render();}
+  }
+  function iniciar(){
+    document.getElementById('tela-senha').hidden=true; document.getElementById('tela-roteiro').hidden=false;
+    render(); document.getElementById('conteudo').focus();
+    try{bc=new BroadcastChannel('maiagcd-apresentador');bc.onmessage=function(e){var d=e.data||{};
+      if(d.t==='slide'){conectado=true;var c=document.getElementById('h-con');c.textContent='Conectado à apresentação';c.className='con on';
+        var k=-1;for(var j=0;j<dados.slides.length;j++){if(dados.slides[j].id===d.id)k=j;} if(k<0)k=d.i; if(k!==atual){atual=k;render();}}};
+      bc.postMessage({t:'ping'});}catch(_){}
+    setInterval(tick,1000);
+  }
+  document.getElementById('form-senha').addEventListener('submit',async function(e){
+    e.preventDefault(); var s=document.getElementById('senha').value.trim(), er=document.getElementById('erro'); er.textContent='Abrindo…';
+    try{dados=await abrir(s); er.textContent='';
+      try{if(document.getElementById('lembrar').checked)localStorage.setItem('parceria-roteiro',s);else localStorage.removeItem('parceria-roteiro');}catch(_){}
+      iniciar();}
+    catch(_){er.textContent='Senha incorreta. Tente de novo.';}
+  });
+  dados=DADOS; iniciar();
+  document.getElementById('b-ant').addEventListener('click',function(){ir(atual-1);});
+  document.getElementById('b-prox').addEventListener('click',function(){ir(atual+1);});
+  document.getElementById('b-abrir').addEventListener('click',function(){window.open('./','maiagcd-apresentacao');setTimeout(function(){try{bc&&bc.postMessage({t:'ping'});}catch(_){}} ,1500);});
+  document.getElementById('b-tempo').addEventListener('click',function(){
+    if(inicio){acumulado+=Date.now()-inicio;inicio=null;this.textContent='Continuar';}
+    else{inicio=Date.now();this.textContent='Pausar';} tick();});
+  document.getElementById('b-zerar').addEventListener('click',function(){inicio=null;acumulado=0;document.getElementById('b-tempo').textContent='Iniciar';tick();});
+  function letra(d){fs=Math.max(.95,Math.min(1.6,fs+d));document.documentElement.style.setProperty('--fs',fs+'rem');}
+  document.getElementById('b-mais').addEventListener('click',function(){letra(.08);});
+  document.getElementById('b-menos').addEventListener('click',function(){letra(-.08);});
+  document.addEventListener('keydown',function(e){
+    if(!dados||document.getElementById('tela-roteiro').hidden)return; var t=e.target.tagName; if(t==='INPUT'||t==='BUTTON')return;
+    if(['ArrowRight','ArrowDown','PageDown'].indexOf(e.key)>-1){e.preventDefault();ir(atual+1);}
+    else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();ir(atual-1);}
+  });
+})();
+</script>
+</body>
+</html>
